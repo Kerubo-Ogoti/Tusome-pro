@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tusome AI Tutor</title>
+  <link rel="stylesheet" href="styling.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <div class="hero-title-row">
+          <h1>Tusome AI Tutor</h1>
+          <span class="hero-tag">Kenya CBC Ready</span>
+        </div>
+        <p>Ask questions, get explanations, and learn interactively with your personal study assistant aligned to Kenya CBC grades 1–6.</p>
+        <p id="welcome-text" class="welcome-text">Welcome! Login or continue as a guest to save your learning progress.</p>
+        <div class="hero-badge-row">
+          <span class="hero-badge">Grade-based lessons</span>
+          <span class="hero-badge">Smart topic prompts</span>
+          <span class="hero-badge">Voice-enabled chat</span>
+        </div>
+      </div>
+
+      <div class="hero-feature-grid">
+        <article class="hero-feature-card">
+          <h3>Interactive CBC lessons</h3>
+          <p>Launch grade-specific subject sessions and get guided exercises instantly.</p>
+        </article>
+        <article class="hero-feature-card">
+          <h3>Challenge mode</h3>
+          <p>Generate a focused daily challenge that helps learners improve fast.</p>
+        </article>
+        <article class="hero-feature-card">
+          <h3>Quick prompts</h3>
+          <p>Use smart response buttons to explain topics clearly or create practice questions.</p>
+        </article>
+      </div>
+
+      <div class="config-panel">
+        <div class="profile-panel section-card">
+          <div class="panel-title">
+            <span>Student Profile</span>
+            <small>Your personal tutor settings</small>
+          </div>
+          <div class="profile-summary">
+            <p><strong>Name:</strong> <span id="profile-name">Guest learner</span></p>
+            <p><strong>Email:</strong> <span id="profile-email">Not set</span></p>
+          </div>
+          <div class="login-actions">
+            <button id="edit-profile-button" type="button">Edit profile</button>
+            <button id="guest-button" type="button" class="secondary-button">Continue as guest</button>
+          </div>
+          <p class="hint">Edit your profile to make the tutor experience more personal.</p>
+        </div>
+
+        <div class="api-panel section-card">
+          <label for="api-key">OpenAI API Key</label>
+          <input id="api-key" type="password" placeholder="sk-..." />
+          <button id="save-key">Save Key</button>
+          <p class="hint">Optional: add an API key for live GPT answers. Without it, the tutor uses a smart offline fallback.</p>
+        </div>
+
+        <div class="lesson-panel section-card">
+          <div class="panel-title">
+            <span>Kenya CBC Lessons</span>
+            <small>Grades 1–6</small>
+          </div>
+          <label for="grade-select">Select Grade</label>
+          <select id="grade-select">
+            <option value="">Choose grade</option>
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+            <option value="4">Grade 4</option>
+            <option value="5">Grade 5</option>
+            <option value="6">Grade 6</option>
+          </select>
+
+          <label for="subject-select">Select Subject</label>
+          <select id="subject-select">
+            <option value="">Choose subject</option>
+            <optgroup label="Languages">
+              <option value="english">English</option>
+              <option value="kiswahili">Kiswahili</option>
+            </optgroup>
+            <optgroup label="Numbers & Science">
+              <option value="mathematics">Mathematics</option>
+              <option value="science">Science</option>
+            </optgroup>
+            <optgroup label="Humanities">
+              <option value="socialStudies">Social Studies</option>
+              <option value="religiousEducation">Religious Education</option>
+            </optgroup>
+            <optgroup label="Practical Skills">
+              <option value="agriculture">Agriculture</option>
+              <option value="creativeArts">Creative Arts</option>
+            </optgroup>
+          </select>
+
+          <div class="lesson-actions">
+            <button id="load-lesson">Start Lesson</button>
+            <button id="challenge-button" type="button" class="secondary-button">Daily Challenge</button>
+          </div>
+          <p class="hint">Pick a grade and subject to load a Kenya CBC aligned lesson prompt, or generate a challenge for practice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-layout">
+      <aside class="topics-panel">
+        <div class="progress-card section-card">
+          <div class="progress-header">
+            <h2>Study Dashboard</h2>
+            <p>Track your session performance and subject choices at a glance.</p>
+          </div>
+          <div class="progress-grid">
+            <div class="progress-item">
+              <span id="lesson-count">0</span>
+              <small>Lessons</small>
+            </div>
+            <div class="progress-item">
+              <span id="message-count">0</span>
+              <small>Messages</small>
+            </div>
+            <div class="progress-item">
+              <span id="grade-label">Grade -</span>
+              <small>Selected grade</small>
+            </div>
+            <div class="progress-item">
+              <span id="subject-label">Subject -</span>
+              <small>Selected subject</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-card section-card">
+          <h2>Subjects</h2>
+          <p>Select a grade first, then choose a subject for a quick curriculum prompt.</p>
+          <button class="subject-button" data-subject="english">English</button>
+          <button class="subject-button" data-subject="kiswahili">Kiswahili</button>
+          <button class="subject-button" data-subject="mathematics">Mathematics</button>
+          <button class="subject-button" data-subject="science">Science</button>
+          <button class="subject-button" data-subject="socialStudies">Social Studies</button>
+          <button class="subject-button" data-subject="religiousEducation">Religious Education</button>
+          <button class="subject-button" data-subject="agriculture">Agriculture</button>
+          <button class="subject-button" data-subject="creativeArts">Creative Arts</button>
+        </div>
+
+        <div class="media-card section-card">
+          <h2>Diagrams & Videos</h2>
+          <p>Visual aids help learners remember faster. Choose a grade and subject, then try a diagram or video guide.</p>
+          <div class="media-actions">
+            <button id="diagram-button" type="button">Show diagram guide</button>
+            <button id="video-button" type="button">Show video resources</button>
+          </div>
+          <div id="media-output" class="media-output"></div>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-header">
+          <div>
+            <h2>AI Tutor Chat</h2>
+            <p>Type your question or use the grade and subject controls to launch a Kenya CBC lesson.</p>
+          </div>
+          <button id="clear-chat">Clear</button>
+        </div>
+
+        <div id="message-list" class="message-list" aria-live="polite"></div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="user-input" type="text" placeholder="Ask the tutor anything..." autocomplete="off" />
+          <button id="voice-toggle" type="button" class="secondary-button">🎙️ Voice</button>
+          <button type="submit" class="primary-button">Send</button>
+        </form>
+
+        <div class="quick-actions">
+          <button type="button" class="quick-prompt-button" data-prompt="Summarize this topic in a short, easy explanation.">Summarize lesson</button>
+          <button type="button" class="quick-prompt-button" data-prompt="Give me a practice question and a model answer for this subject.">Practice question</button>
+          <button type="button" class="quick-prompt-button" data-prompt="Explain this topic using a story or example.">Explain with story</button>
+        </div>
+      </section>
+    </section>
+      </main>
+
+      <div id="profile-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content section-card">
+          <div class="modal-header">
+            <div>
+              <h2>Profile Settings</h2>
+              <p>Set your name and optional email for a personalised tutor greeting.</p>
+            </div>
+            <button id="close-modal" class="close-modal" aria-label="Close profile settings">×</button>
+          </div>
+
+          <label for="modal-student-name">Your name</label>
+          <input id="modal-student-name" type="text" placeholder="Enter your name" />
+          <label for="modal-student-email">Email (optional)</label>
+          <input id="modal-student-email" type="email" placeholder="name@example.com" />
+          <div class="login-actions">
+            <button id="modal-save-button" type="button" class="primary-button">Save profile</button>
+            <button id="modal-cancel-button" type="button" class="secondary-button">Cancel</button>
+          </div>
+          <p class="hint">Profile details are stored locally and help the tutor welcome you by name.</p>
+        </div>
+      </div>
+
+      <script src="scripting.js"></script>
+</html>
